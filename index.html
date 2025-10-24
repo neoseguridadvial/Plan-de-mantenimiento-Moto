@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan de Mantenimiento Preventivo 2026 - Moto Boxer 2024</title>
+    <style>
+        body {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100%;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            margin: 0 0 10px 0;
+            font-size: 2.2em;
+            font-weight: 700;
+        }
+
+        .header p {
+            margin: 5px 0;
+            opacity: 0.9;
+            font-size: 1.1em;
+        }
+
+        .info-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            padding: 30px;
+            background: #f8f9fa;
+        }
+
+        .info-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            border-left: 4px solid #3498db;
+        }
+
+        .info-card h3 {
+            margin: 0 0 10px 0;
+            color: #2c3e50;
+            font-size: 1.1em;
+        }
+
+        .info-card p {
+            margin: 0;
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #3498db;
+        }
+
+        .table-container {
+            padding: 30px;
+            overflow-x: auto;
+        }
+
+        .maintenance-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .maintenance-table th {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+            padding: 15px 10px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.9em;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .maintenance-table th:first-child {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            text-align: left;
+            min-width: 250px;
+            max-width: 250px;
+            position: sticky;
+            left: 0;
+            z-index: 11;
+        }
+
+        .maintenance-table td {
+            padding: 12px 8px;
+            text-align: center;
+            border-bottom: 1px solid #ecf0f1;
+            font-size: 0.9em;
+        }
+
+        .maintenance-table td:first-child {
+            background: #f8f9fa;
+            text-align: left;
+            font-weight: 600;
+            color: #2c3e50;
+            border-right: 2px solid #ecf0f1;
+            position: sticky;
+            left: 0;
+            z-index: 5;
+            min-width: 250px;
+            max-width: 250px;
+        }
+
+        .maintenance-table tr:hover {
+            background-color: #f1f2f6;
+        }
+
+        .maintenance-table tr:hover td:first-child {
+            background-color: #e8f4f8;
+        }
+
+        .checkbox-cell {
+            position: relative;
+        }
+
+        .checkbox-cell input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: #27ae60;
+        }
+
+        .checkbox-cell input[type="checkbox"]:checked + .checkmark {
+            opacity: 1;
+        }
+
+        .critical {
+            background-color: #fee;
+        }
+
+        .important {
+            background-color: #fff3cd;
+        }
+
+        .routine {
+            background-color: #f8f9fa;
+        }
+
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            flex-wrap: wrap;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9em;
+            font-weight: 500;
+        }
+
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+        }
+
+        .notes {
+            padding: 30px;
+            background: #f8f9fa;
+            border-top: 1px solid #ecf0f1;
+        }
+
+        .notes h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .notes ul {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .notes li {
+            margin-bottom: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                border-radius: 10px;
+            }
+            
+            .header {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .info-cards {
+                padding: 20px;
+                gap: 15px;
+            }
+            
+            .table-container {
+                padding: 20px 10px;
+            }
+            
+            .maintenance-table th,
+            .maintenance-table td {
+                padding: 8px 4px;
+                font-size: 0.8em;
+            }
+            
+            .legend {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🏍️ Plan de Mantenimiento Preventivo 2026</h1>
+            <p><strong>Moto Boxer 2024</strong></p>
+            <p>Kilometraje inicial: 30,000 km | Uso: Comercial intensivo</p>
+        </header>
+
+        <div class="info-cards">
+            <div class="info-card">
+                <h3>📊 Promedio Mensual</h3>
+                <p>4,000 km</p>
+            </div>
+            <div class="info-card">
+                <h3>⏰ Horas de Trabajo</h3>
+                <p>6h diarias / 24h mes</p>
+            </div>
+            <div class="info-card">
+                <h3>🎯 Km Proyectados 2026</h3>
+                <p>78,000 km</p>
+            </div>
+            <div class="info-card">
+                <h3>🔧 Tipo de Uso</h3>
+                <p>Comercial</p>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table class="maintenance-table">
+                <thead>
+                    <tr>
+                        <th>Rutina de Mantenimiento</th>
+                        <th>ENE<br><small>34k km</small></th>
+                        <th>FEB<br><small>38k km</small></th>
+                        <th>MAR<br><small>42k km</small></th>
+                        <th>ABR<br><small>46k km</small></th>
+                        <th>MAY<br><small>50k km</small></th>
+                        <th>JUN<br><small>54k km</small></th>
+                        <th>JUL<br><small>58k km</small></th>
+                        <th>AGO<br><small>62k km</small></th>
+                        <th>SEP<br><small>66k km</small></th>
+                        <th>OCT<br><small>70k km</small></th>
+                        <th>NOV<br><small>74k km</small></th>
+                        <th>DIC<br><small>78k km</small></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- MANTENIMIENTO CRÍTICO -->
+                    <tr class="critical">
+                        <td>🔴 Cambio de aceite motor y filtro</td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                    </tr>
+                    <tr class="critical">
+                        <td>🔴 Revisión sistema de frenos</td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                    </tr>
+                    <tr class="critical">
+                        <td>🔴 Inspección neumáticos y presión</td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                    </tr>
+                    
+                    <!-- MANTENIMIENTO IMPORTANTE -->
+                    <tr class="important">
+                        <td>🟡 Cambio pastillas de freno</td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td></td>
+                    </tr>
+                    <tr class="important">
+                        <td>🟡 Cambio filtro de aire</td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td></td>
+                    </tr>
+                    <tr class="important">
+                        <td>🟡 Ajuste cadena transmisión</td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td></td>
+                    </tr>
+                    <tr class="important">
+                        <td>🟡 Revisión sistema eléctrico</td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td></td>
+                    </tr>
+                    
+                    <!-- MANTENIMIENTO MAYOR -->
+                    <tr class="critical">
+                        <td>🔴 Cambio bujía</td>
+                        <td></td>
+                        <td></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td></td>
+                        <td></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td></td>
+                        <td></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td></td>
+                        <td></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                    </tr>
+                    <tr class="important">
+                        <td>🟡 Cambio líquido de frenos</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                    </tr>
+                    <tr class="important">
+                        <td>🟡 Cambio kit cadena completo</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                    </tr>
+                    <tr class="critical">
+                        <td>🔴 Cambio neumático delantero</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                    </tr>
+                    <tr class="critical">
+                        <td>🔴 Cambio neumático trasero</td>
+                        <td></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                    
+                    <!-- MANTENIMIENTO RUTINARIO -->
+                    <tr class="routine">
+                        <td>⚪ Limpieza general y lavado</td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                    </tr>
+                    <tr class="routine">
+                        <td>⚪ Lubricación cadena</td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                    </tr>
+                    <tr class="routine">
+                        <td>⚪ Revisión niveles (aceite, líquidos)</td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                    </tr>
+                    <tr class="routine">
+                        <td>⚪ Inspección luces y señales</td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                        <td class="checkbox-cell"><input type="checkbox"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="legend">
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #fee;"></div>
+                <span>🔴 Crítico - No omitir</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #fff3cd;"></div>
+                <span>🟡 Importante - Cada 2 meses</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #f8f9fa;"></div>
+                <span>⚪ Rutinario - Mensual</span>
+            </div>
+        </div>
+
+        <div class="notes">
+            <h3>📋 Notas Importantes del Jefe de Mantenimiento:</h3>
+            <ul>
+                <li><strong>Uso comercial intensivo:</strong> Con 4,000 km mensuales, los intervalos se reducen significativamente</li>
+                <li><strong>Aceite motor:</strong> Cambio cada 3,000 km máximo (mensual) por el uso intensivo</li>
+                <li><strong>Neumáticos:</strong> Inspección semanal obligatoria, cambio cada 12,000-15,000 km aproximadamente</li>
+                <li><strong>Frenos:</strong> Revisión mensual crítica por seguridad, pastillas cada 8,000 km</li>
+                <li><strong>Cadena:</strong> Lubricación semanal, ajuste cada 2 meses, cambio completo cada 25,000 km</li>
+                <li><strong>Registro:</strong> Documentar cada mantenimiento con fecha, kilometraje y observaciones</li>
+                <li><strong>Emergencias:</strong> Tener kit de herramientas básicas y repuestos críticos siempre disponibles</li>
+                <li><strong>Presupuesto anual estimado:</strong> $15,000 - $20,000 pesos para mantenimiento completo</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // Funcionalidad para marcar checkboxes y guardar estado
+        document.addEventListener('DOMContentLoaded', function() {
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+            
+            // Cargar estado guardado
+            checkboxes.forEach((checkbox, index) => {
+                const saved = localStorage.getItem(`maintenance_${index}`);
+                if (saved === 'true') {
+                    checkbox.checked = true;
+                }
+                
+                // Guardar estado al cambiar
+                checkbox.addEventListener('change', function() {
+                    localStorage.setItem(`maintenance_${index}`, this.checked);
+                });
+            });
+            
+            // Calcular progreso
+            function updateProgress() {
+                const total = checkboxes.length;
+                const completed = Array.from(checkboxes).filter(cb => cb.checked).length;
+                const percentage = Math.round((completed / total) * 100);
+                
+                // Mostrar progreso en consola para el mecánico
+                console.log(`Progreso del mantenimiento: ${completed}/${total} (${percentage}%)`);
+            }
+            
+            checkboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', updateProgress);
+            });
+            
+            updateProgress();
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'993c73efd6ffb6f5',t:'MTc2MTM0MDE0Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
